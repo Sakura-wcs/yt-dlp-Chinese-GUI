@@ -14,6 +14,16 @@
 - 设置页支持配置 yt-dlp 路径、下载目录、清晰度、音频格式、代理、字幕、cookies、JavaScript 运行时、并发数和重试次数等参数。
 - 支持检测 Cookies、导出浏览器 Cookies 文件，便于处理 YouTube 登录验证或风控提示。
 
+## 界面预览
+
+| 任务页面 | 频道管理 |
+| --- | --- |
+| <img src="docs/assets/previews/tasks.png" alt="任务页面" width="420"> | <img src="docs/assets/previews/channels.png" alt="频道管理" width="420"> |
+
+| 批量下载 | 设置页面 |
+| --- | --- |
+| <img src="docs/assets/previews/batch-download.png" alt="批量下载" width="420"> | <img src="docs/assets/previews/settings.png" alt="设置页面" width="420"> |
+
 ## 项目结构
 
 ```text
@@ -21,7 +31,7 @@ yt_dlp_Chinese_UI/
   bin/                    # 外部可执行文件，默认存放 yt-dlp.exe
   data/                   # 运行数据目录，发布时只保留目录说明
   downloads/              # 下载产物目录，发布时只保留目录说明
-  docs/assets/            # README 使用的图片资源
+  docs/assets/            # README 使用的图片资源和界面预览图
   src/ytdlp_manager/      # WebView 后端、配置、数据库、命令生成、窗口桥接
   tests/                  # 自动化测试
   web/                    # 中文 WebView 前端和 UI 资产
@@ -54,15 +64,15 @@ py -m pip install -r requirements-webview.txt
 
 ## 启动程序
 
+克隆仓库后进入项目根目录：
+
 ```powershell
 cd yt_dlp_Chinese_UI
-python run_webview.py
 ```
 
-从 GitHub 克隆后，请把路径替换为你自己的项目目录，例如：
+启动桌面程序：
 
 ```powershell
-cd D:\yt-dlp-Chinese-GUI
 python run_webview.py
 ```
 
@@ -179,4 +189,3 @@ python -m pytest
 ## 许可证
 
 本项目采用非商业源码许可协议发布：源码公开，允许个人学习和非商业使用，禁止商用。完整条款见 [LICENSE](LICENSE)。
-
