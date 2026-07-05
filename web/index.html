@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>yt-dlp下载管理器</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <header class="window-bar">
+      <div class="window-drag-zone">
+        <img class="window-icon" src="/assets/ui/nook1.svg" alt="" />
+        <span>yt-dlp下载管理器</span>
+      </div>
+      <div class="window-controls">
+        <button class="window-button" type="button" id="windowMinimize" aria-label="最小化">
+          <span></span>
+        </button>
+        <button class="window-button" type="button" id="windowMaximize" aria-label="最大化或还原">
+          <span></span>
+        </button>
+        <button class="window-button close" type="button" id="windowClose" aria-label="关闭">
+          <span></span>
+        </button>
+      </div>
+    </header>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark"><img src="/assets/ui/items/item-001.png" alt="" /></span>
+          <div>
+            <h1>yt-dlp下载管理器</h1>
+          </div>
+        </div>
+        <nav class="nav-list" aria-label="主导航">
+          <button class="nav-item active" type="button" data-panel="dashboard">任务</button>
+          <button class="nav-item" type="button" data-panel="channels">频道</button>
+          <button class="nav-item" type="button" data-panel="batch">批量下载</button>
+          <button class="nav-item" type="button" data-panel="settings">设置</button>
+        </nav>
+        <section class="sidebar-card runtime-card">
+          <div class="runtime-head">
+            <span class="label">运行概览</span>
+            <span class="runtime-dot" id="runtimeDot"></span>
+          </div>
+          <strong id="runtimeStatus">正在加载</strong>
+          <p id="runtimeHint">连接本地服务中</p>
+          <div class="runtime-metrics">
+            <span><b id="runtimeEnabledChannels">0</b> 启用频道</span>
+            <span><b id="runtimeActiveJobs">0</b> 运行任务</span>
+          </div>
+          <div class="runtime-config" id="runtimeConfig">等待配置同步</div>
+        </section>
+        <section class="island-card project-card">
+          <div>
+            <strong>项目依赖</strong>
+            <p>
+              <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>
+              <span>下载核心</span>
+            </p>
+            <p>
+              <a href="https://github.com/guokaigdg/animal-island-ui">animal-island-ui</a>
+              <span>界面资源</span>
+            </p>
+            <p class="qq-row">
+              <span>QQ:<button class="copy-link" type="button" id="copyQqButton" data-copy="921694953">921694953</button></span>
+              <img class="qq-copy-icon" src="/assets/ui/items/item-364.png" alt="复制" />
+            </p>
+          </div>
+        </section>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <div>
+            <h2 id="panelTitle">任务控制台</h2>
+          </div>
+          <button class="primary-button" type="button" id="refreshButton">刷新状态</button>
+        </header>
+
+        <section class="panel active" id="panel-dashboard">
+          <div class="hero-strip">
+            <div class="hero-progress-copy">
+              <p class="eyebrow" id="progressEyebrow">等待任务</p>
+              <h3 id="progressTitle">还没有正在运行的下载</h3>
+              <p id="progressSummary">开始任务后，这里会显示等待下载数量、已完成数量和总进度。</p>
+              <div class="hero-progress-track" aria-label="下载总进度">
+                <span id="heroProgressBar"></span>
+              </div>
+              <div class="hero-progress-metrics">
+                <span><b id="progressTotal">0</b> 待处理</span>
+                <span><b id="progressCompleted">0</b> 已完成</span>
+                <span><b id="progressPercent">0%</b> 总进度</span>
+              </div>
+            </div>
+            <div class="floating-items" aria-hidden="true">
+              <img src="/assets/ui/items/item-004.png" alt="" />
+              <img src="/assets/ui/items/item-008.png" alt="" />
+              <img src="/assets/ui/items/item-012.png" alt="" />
+            </div>
+          </div>
+          <div class="grid one">
+            <article class="surface">
+              <div class="section-head">
+                <div>
+                  <span class="label">快速任务</span>
+                  <h3>选择模式并预览命令</h3>
+                </div>
+              </div>
+              <div class="form-grid">
+                <label>
+                  下载模式
+                  <select id="sourceType">
+                    <option value="single_video">单个视频</option>
+                    <option value="playlist">整个播放列表</option>
+                    <option value="channel">整个频道</option>
+                    <option value="all_channels">全部启用频道</option>
+                  </select>
+                </label>
+                <label>
+                  内容类型
+                  <select id="mediaType">
+                    <option value="video">视频</option>
+                    <option value="audio">仅音频</option>
+                    <option value="subtitles">仅字幕</option>
+                    <option value="thumbnail">仅封面</option>
+                  </select>
+                </label>
+                <label class="wide">
+                  链接
+                  <input id="taskUrl" type="url" placeholder="https://www.youtube.com/@channel/videos" />
+                </label>
+                <label>
+                  任务名称
+                  <input id="taskName" type="text" placeholder="可选" />
+                </label>
+              </div>
+              <div class="actions">
+                <button class="primary-button" type="button" id="startDownloadButton">开始下载</button>
+                <button class="ghost-button" type="button" id="dryRunButton">测试任务</button>
+                <button class="ghost-button" type="button" id="fillChannelButton">使用选中频道</button>
+              </div>
+            </article>
+          </div>
+          <div class="grid two lower-grid">
+            <article class="surface">
+              <div class="section-head">
+                <div>
+                  <span class="label">任务历史</span>
+                  <h3>最近下载任务</h3>
+                </div>
+                <button class="ghost-button" type="button" id="refreshJobsButton">刷新任务</button>
+              </div>
+              <div class="job-list" id="jobList"></div>
+            </article>
+            <article class="surface">
+              <div class="section-head">
+                <div>
+                  <span class="label">错误日志</span>
+                  <h3 id="activeJobTitle">未选择任务</h3>
+                </div>
+              </div>
+              <pre class="log-box error-log-box" id="jobLog">选择任务后只显示错误情况。</pre>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-channels">
+          <article class="surface">
+            <div class="section-head">
+              <div>
+                <span class="label">频道管理</span>
+                <h3>新增、编辑、删除和排序</h3>
+              </div>
+              <button class="primary-button" type="button" id="addChannelButton">新增频道</button>
+            </div>
+            <input class="search-box" id="channelSearch" type="search" placeholder="搜索频道名称、链接或备注" />
+            <div class="channel-list" id="channelList"></div>
+            <div class="actions">
+              <button class="ghost-button" type="button" id="moveUpButton">上移</button>
+              <button class="ghost-button" type="button" id="moveDownButton">下移</button>
+              <button class="danger-button" type="button" id="deleteChannelButton">删除</button>
+              <button class="primary-button" type="button" id="saveChannelsButton">保存频道</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel" id="panel-batch">
+          <article class="surface">
+            <div class="section-head">
+              <div>
+                <span class="label">批量下载</span>
+                <h3>粘贴多个单视频链接，每行一个</h3>
+              </div>
+            </div>
+            <textarea id="batchUrls" class="batch-input" placeholder="https://www.youtube.com/watch?v=...&#10;https://youtu.be/..."></textarea>
+            <div class="actions">
+              <button class="primary-button" type="button" id="startBatchButton">开始批量下载</button>
+              <button class="ghost-button" type="button" id="dryRunBatchButton">测试批量任务</button>
+            </div>
+            <p class="form-hint">默认保存到 downloads\\批量下载。适合一次粘贴多个单视频链接，不用于频道主页或播放列表。</p>
+          </article>
+        </section>
+
+        <section class="panel" id="panel-settings">
+          <article class="surface">
+            <div class="section-head">
+              <div>
+                <span class="label">完整配置</span>
+                <h3>对齐桌面版设置，新任务会使用保存后的参数</h3>
+              </div>
+            </div>
+            <div class="settings-sections">
+              <div class="settings-group">
+                <h4>下载设置</h4>
+                <div class="settings-grid">
+                  <label>播放列表起始序号<input id="playlistStart" type="text" placeholder="例如 1" /></label>
+                  <label>播放列表结束序号<input id="playlistEnd" type="text" placeholder="例如 50" /></label>
+                  <label>
+                    <span class="field-title">仅下载此日期之后<button class="help-icon-button" type="button" data-help-title="仅下载此日期之后" data-help-body="只下载发布日期晚于该日期的内容。可以填写 YYYYMMDD 或 YYYY-MM-DD，留空表示不按发布日期过滤。"><img src="/assets/ui/items/item-474.png" alt="说明" /></button></span>
+                    <input id="dateAfter" type="text" placeholder="YYYYMMDD 或 YYYY-MM-DD" />
+                  </label>
+                  <label>最大下载数量<input id="maxDownloads" type="text" placeholder="留空不限制" /></label>
+                  <div class="check-row"><input id="ignoreErrors" type="checkbox" /><span>忽略单个视频错误并继续</span></div>
+                </div>
+              </div>
+              <div class="settings-group">
+                <h4>视频设置</h4>
+                <div class="settings-grid">
+                  <label>
+                    最高分辨率
+                    <select id="maxHeight">
+                      <option value="720">720P</option>
+                      <option value="1080">1080P</option>
+                      <option value="1440">1440P</option>
+                      <option value="2160">2160P</option>
+                    </select>
+                  </label>
+                  <label>
+                    封装格式
+                    <select id="mergeFormat">
+                      <option value="mp4">MP4</option>
+                      <option value="mkv">MKV</option>
+                      <option value="webm">WEBM</option>
+                    </select>
+                  </label>
+                  <div class="check-row"><input id="embedThumbnail" type="checkbox" /><span>嵌入封面到媒体</span></div>
+                  <div class="check-row"><input id="writeThumbnail" type="checkbox" /><span>保存封面文件</span></div>
+                  <div class="check-row"><input id="embedMetadata" type="checkbox" /><span>嵌入元数据</span></div>
+                  <div class="check-row"><input id="writeSubs" type="checkbox" /><span>下载人工字幕</span></div>
+                  <div class="check-row"><input id="writeAutoSubs" type="checkbox" /><span>下载自动字幕</span></div>
+                  <label>字幕语言<input id="subLangs" type="text" placeholder="zh-Hans,zh,en" /></label>
+                </div>
+              </div>
+              <div class="settings-group">
+                <h4>音频与 yt-dlp</h4>
+                <div class="settings-grid">
+                  <label>
+                    音频格式
+                    <select id="audioFormat">
+                      <option value="m4a">M4A</option>
+                      <option value="mp3">MP3</option>
+                      <option value="opus">OPUS</option>
+                      <option value="aac">AAC</option>
+                      <option value="flac">FLAC</option>
+                      <option value="wav">WAV</option>
+                    </select>
+                  </label>
+                  <label>yt-dlp 程序路径<input id="ytdlpPath" type="text" placeholder="bin\\yt-dlp.exe" /></label>
+                  <label>重试次数<input id="retries" type="number" min="0" step="1" /></label>
+                  <label>分片重试次数<input id="fragmentRetries" type="number" min="0" step="1" /></label>
+                  <label>
+                    <span class="field-title">并发分片数<button class="help-icon-button" type="button" data-help-title="并发分片数" data-help-body="控制单个文件分片下载时的并发数量。数值越高不一定越快，网络不稳定时建议保持 1。"><img src="/assets/ui/items/item-474.png" alt="说明" /></button></span>
+                    <input id="concurrentFragments" type="number" min="1" step="1" />
+                  </label>
+                  <label>
+                    <span class="field-title">Cookies 浏览器<button class="help-icon-button" type="button" data-help-title="Cookies 浏览器" data-help-body="让 yt-dlp 从本机浏览器读取登录态，例如 chrome:Profile 1。浏览器正在运行或系统加密限制可能导致读取失败。"><img src="/assets/ui/items/item-474.png" alt="说明" /></button></span>
+                    <input id="cookiesFromBrowser" type="text" placeholder="chrome / edge / firefox" />
+                  </label>
+                  <label>
+                    <span class="field-title">Cookies 文件<button class="help-icon-button" type="button" data-help-title="Cookies 文件" data-help-body="推荐使用内部登录或导出工具生成 cookies.txt，再在这里指定文件路径。下载时优先使用该文件。"><img src="/assets/ui/items/item-474.png" alt="说明" /></button></span>
+                    <input id="cookiesFile" type="text" placeholder="例如 data\\cookies.txt" />
+                  </label>
+                  <label>
+                    <span class="field-title">JavaScript 运行时<button class="help-icon-button" type="button" data-help-title="JavaScript 运行时" data-help-body="YouTube 解析部分格式时需要 deno 或 node。可以点击自动修复，程序会优先查找 bin\\deno.exe，其次使用系统 deno/node。"><img src="/assets/ui/items/item-474.png" alt="说明" /></button></span>
+                    <input id="jsRuntimes" type="text" placeholder="自动修复会优先使用 bin\\deno.exe，其次使用系统 deno/node" />
+                  </label>
+                  <label>Cookies 检测链接<input id="cookieTestUrl" type="url" value="https://www.youtube.com/@YouTube/videos" /></label>
+                  <label>导出保存路径<input id="cookieExportPath" type="text" value="data\\youtube-cookies.txt" /></label>
+                  <div class="check-row"><input id="forceIpv4" type="checkbox" /><span>强制 IPv4</span></div>
+                </div>
+                <div class="cookie-tools">
+                  <div class="actions">
+                    <button class="ghost-button" type="button" id="autoFixJsButton">自动修复 JS 运行时</button>
+                    <button class="ghost-button" type="button" id="openLoginButton">内部登录获取 Cookies</button>
+                    <button class="ghost-button" type="button" id="saveLoginCookiesButton">保存登录 Cookies</button>
+                    <button class="ghost-button" type="button" id="testCookiesButton">检测 Cookies</button>
+                    <button class="primary-button" type="button" id="exportCookiesButton">导出 Cookies 文件</button>
+                  </div>
+                  <pre class="cookie-result" id="cookieToolResult">填写 Cookies 浏览器或 Cookies 文件后，可先检测再下载。</pre>
+                </div>
+              </div>
+              <div class="settings-group">
+                <h4>网络与存储</h4>
+                <div class="settings-grid">
+                  <label>代理地址<input id="proxy" type="text" placeholder="例如 socks5://127.0.0.1:1080" /></label>
+                  <label>限速<input id="rateLimit" type="text" placeholder="例如 2M / 500K" /></label>
+                  <label>请求间隔秒数<input id="sleepRequests" type="number" min="0" step="1" /></label>
+                  <label>下载目录<input id="downloadDir" type="text" placeholder="downloads" /></label>
+                  <label>
+                    <span class="field-title">增量记录文件<button class="help-icon-button" type="button" data-help-title="增量记录文件" data-help-body="yt-dlp 会把已下载过的作品记录到该文件。再次下载同一频道或列表时，会跳过已记录的内容。"><img src="/assets/ui/items/item-474.png" alt="说明" /></button></span>
+                    <input id="archiveFile" type="text" placeholder="data\\archive.txt" />
+                  </label>
+                  <label>数据库目录<input id="databaseDir" type="text" placeholder="data" readonly /></label>
+                </div>
+              </div>
+              <div class="settings-group">
+                <h4>高级设置</h4>
+                <label class="wide">
+                  <span class="field-title">额外 yt-dlp 参数<button class="help-icon-button" type="button" data-help-title="额外 yt-dlp 参数" data-help-body="这里会直接追加到 yt-dlp 命令末尾。只建议填写你确认有效的参数，例如 --match-filter。"><img src="/assets/ui/items/item-474.png" alt="说明" /></button></span>
+                  <input id="extraArgs" type="text" placeholder="用空格分隔，例如 --match-filter ..." />
+                </label>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="primary-button" type="button" id="saveConfigButton">保存设置</button>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+    <div class="animal-modal-mask" id="helpModal" hidden>
+      <div class="animal-modal-shell" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+        <button class="modal-close-button" type="button" id="helpModalClose" aria-label="关闭">×</button>
+        <div class="animal-modal">
+          <h3 id="helpModalTitle">说明</h3>
+          <p id="helpModalBody"></p>
+          <div class="modal-footer">
+            <button class="primary-button" type="button" id="helpModalOk">知道了</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

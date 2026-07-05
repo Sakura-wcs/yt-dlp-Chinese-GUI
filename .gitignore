@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Runtime data
+data/*
+!data/AGENTS.md
+downloads/*
+!downloads/AGENTS.md
+*.log
+
+# Local user config
+config.json
+channels.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
