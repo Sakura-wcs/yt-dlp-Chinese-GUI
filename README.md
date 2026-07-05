@@ -2,7 +2,7 @@
 
 一个面向 Windows 桌面的中文 `yt-dlp` 下载管理器。项目使用 WebView2 承载中文界面，后端通过 FastAPI、SQLite、pywebview 和 `yt-dlp.exe` 实现单视频、播放列表、频道批量下载、增量下载、任务记录、日志查看和常用下载参数配置。
 
-> 许可说明：本项目源码公开，但采用非商业源码许可。允许个人学习、研究、修改和非商业使用，禁止任何商业用途。详见 [LICENSE](LICENSE)。
+> 许可说明：本项目源码公开，但采用非商业源码许可。允许个人学习、研究、修改和非商业使用，禁止任何商业用途。详见 [许可证](许可证)。
 
 ## 功能特点
 
@@ -55,14 +55,14 @@ py -m pip install -r requirements-webview.txt
 ## 启动程序
 
 ```powershell
-cd E:\Backup\音乐\yt_dlp_Chinese_UI
+cd yt_dlp_Chinese_UI
 python run_webview.py
 ```
 
 从 GitHub 克隆后，请把路径替换为你自己的项目目录，例如：
 
 ```powershell
-cd D:\Apps\yt-dlp-Chinese-GUI
+cd D:\yt-dlp-Chinese-GUI
 python run_webview.py
 ```
 
